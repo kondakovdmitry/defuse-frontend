@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: defuse-frontend-deployment
+  namespace: defuse-frontend
+  labels:
+    app: defuse-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: defuse-frontend
+  template:
+    metadata:
+      labels:
+        app: defuse-frontend
+    spec:
+      containers:
+        - name: defuse-frontend
+          image: europe-west2-docker.pkg.dev/solver-stage/defuse-frontend-stage/defuse-frontend:COMMIT_SHA
+          env:
+            - name: NEXT_PUBLIC_INTENTS_ENV
+              value: "stage"
+          ports:
+            - containerPort: 3000
+          resources:
+            requests:
+              cpu: "0.1"
+              memory: 256Mi
+---
+kind: Service
+apiVersion: v1
+metadata:
+  name: defuse-frontend-service
+  namespace: defuse-frontend
+spec:
+  selector:
+    app: defuse-frontend
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3000
+  type: LoadBalancer
+  loadBalancerIP: 34.105.166.56

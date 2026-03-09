@@ -1,0 +1,38 @@
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+# Build output
+.next
+out
+build
+dist
+
+# Git
+.git
+.gitignore
+
+# IDE and OS
+.idea
+.vscode
+*.swp
+.DS_Store
+
+# Env and secrets
+.env
+.env.*
+!.env.example
+
+# Test and tooling
+coverage
+.nyc_output
+.playwright
+test-results
+*.log
+npm-debug.log*
+
+# Misc
+README.md
+.dockerignore
+Dockerfile

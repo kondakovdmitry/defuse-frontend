@@ -1,0 +1,43 @@
+steps:
+  # This step builds the container image.
+  - name: "gcr.io/cloud-builders/docker"
+    id: Build
+    args:
+      - "build"
+      - "-t"
+      - "europe-west2-docker.pkg.dev/solver-stage/defuse-frontend-stage/defuse-frontend:$SHORT_SHA"
+      - "-t"
+      - "europe-west2-docker.pkg.dev/solver-stage/defuse-frontend-stage/defuse-frontend:latest"
+      - "."
+
+  # This step pushes the image to Artifact Registry
+  - name: "gcr.io/cloud-builders/docker"
+    id: Push
+    args:
+      - "push"
+      - "-a"
+      - "europe-west2-docker.pkg.dev/solver-stage/defuse-frontend-stage/defuse-frontend"
+
+  # This step generates the new manifest
+  - name: "gcr.io/cloud-builders/gcloud"
+    id: Generate manifest
+    entrypoint: /bin/sh
+    args:
+      - "-c"
+      - |
+        sed -i "s/COMMIT_SHA/${SHORT_SHA}/g" kubernetes.stage.yaml
+
+  # deploy container image to GKE
+  - name: "gcr.io/cloud-builders/gcloud"
+    id: Deploy
+    entrypoint: "bash"
+    args:
+      - "-c"
+      - |
+        PROJECT=$$(gcloud config get-value core/project)
+        gke-gcloud-auth-plugin --version
+        export USE_GKE_GCLOUD_AUTH_PLUGIN=True
+        gcloud container clusters get-credentials "solver-stage-cluster" --project "solver-stage"  --zone "europe-west2"
+        kubectl apply -f kubernetes.stage.yaml
+options:
+  logging: CLOUD_LOGGING_ONLY
