@@ -21,6 +21,12 @@ export const INTENTS_ENV = v.parse(
 )
 export const INTENTS_API_KEY = process.env.INTENTS_API_KEY
 
+export const INTENTS_EXPLORER_URL =
+  process.env.NEXT_INTENTS_EXPLORER_URL || INTENTS_ENV === "production"
+    ? "https://explorer.near-intents.org"
+    : "https://intents-explorer.vercel.app"
+export const INTENTS_EXPLORER_API_URL = `${INTENTS_EXPLORER_URL}/api/v0`
+
 export const CLICKHOUSE_SERVICE_URL = process.env.CLICKHOUSE_SERVICE_URL
 export const CLICKHOUSE_API_KEY = process.env.CLICKHOUSE_API_KEY
 export const CLICK_HOUSE_URL = process.env.CLICK_HOUSE_URL

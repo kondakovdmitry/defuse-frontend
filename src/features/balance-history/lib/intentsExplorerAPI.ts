@@ -1,6 +1,6 @@
+import { INTENTS_EXPLORER_API_URL } from "@src/utils/environment"
 import { logger } from "@src/utils/logger"
 
-const INTENTS_EXPLORER_API_URL = "https://explorer.near-intents.org/api/v0"
 const REQUEST_TIMEOUT_MS = 30_000
 
 export interface IntentsExplorerTransaction {

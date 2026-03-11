@@ -1,4 +1,5 @@
 import { Box, Button, Flex, Link, Spinner, Text } from "@radix-ui/themes"
+import { INTENTS_EXPLORER_URL } from "@src/utils/environment"
 import { useSelector } from "@xstate/react"
 import type { ActorRefFrom } from "xstate"
 import {
@@ -13,8 +14,6 @@ import { CopyButton } from "./CopyButton"
 type Swap1csCardProps = {
   oneClickStatusActorRef: ActorRefFrom<typeof oneClickStatusMachine>
 }
-
-const EXPLORER_NEAR_INTENTS = "https://explorer.near-intents.org"
 
 function getStatusDisplayInfo(status: string | null) {
   if (!status) {
@@ -51,7 +50,7 @@ export function Swap1csCard({ oneClickStatusActorRef }: Swap1csCardProps) {
   const statusInfo = getStatusDisplayInfo(status)
 
   const explorerUrl = depositAddress
-    ? `${EXPLORER_NEAR_INTENTS}/transactions/${depositAddress}`
+    ? `${INTENTS_EXPLORER_URL}/transactions/${depositAddress}`
     : null
 
   return (

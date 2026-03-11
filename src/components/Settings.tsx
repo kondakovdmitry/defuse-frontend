@@ -8,6 +8,7 @@ import { Button, Popover, Separator, Switch, Text } from "@radix-ui/themes"
 import { useConnectWallet } from "@src/hooks/useConnectWallet"
 import { FeatureFlagsContext } from "@src/providers/FeatureFlagsProvider"
 import Themes from "@src/types/themes"
+import { INTENTS_EXPLORER_URL } from "@src/utils/environment"
 import { useTheme } from "next-themes"
 import { useContext, useState } from "react"
 import AddTurboChainButton from "./AddTurboChainButton"
@@ -65,7 +66,7 @@ const Settings = () => {
 
             <div className="flex flex-col justify-between items-center gap-1.5">
               <a
-                href="https://explorer.near-intents.org"
+                href={INTENTS_EXPLORER_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full flex justify-between items-center gap-2"
