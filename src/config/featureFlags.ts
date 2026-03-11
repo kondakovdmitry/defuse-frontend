@@ -46,6 +46,9 @@ export const maintenanceModeFlag = flag({
     { label: "Off", value: false },
   ],
   async decide() {
+    if (!process.env.EDGE_CONFIG) {
+      return false
+    }
     try {
       const isMaintenanceMode = await get("isMaintenanceMode")
       return isMaintenanceMode === true
