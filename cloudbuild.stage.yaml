@@ -2,6 +2,8 @@ steps:
   # This step builds the container image.
   - name: "gcr.io/cloud-builders/docker"
     id: Build
+    env:
+      - DOCKER_BUILDKIT=1
     args:
       - "build"
       - "-t"
