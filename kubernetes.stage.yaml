@@ -26,14 +26,6 @@ spec:
         - name: defuse-frontend
           image: europe-west2-docker.pkg.dev/solver-stage/defuse-frontend-stage/defuse-frontend:COMMIT_SHA
           env:
-            - name: NEXT_PUBLIC_APP_ENV
-              value: "staging"
-            - name: NEXT_PUBLIC_INTENTS_ENV
-              value: "stage"
-            - name: NEXT_PUBLIC_BASE_URL
-              value: "http://34.105.166.56"
-            - name: NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID
-              value: "16f41d1361e7dd1a04a09ec21b1b77d9"
             - name: ONE_CLICK_URL
               value: "http://34.147.147.116"
             - name: ONE_CLICK_API_KEY

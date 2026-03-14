@@ -22,6 +22,7 @@ dist
 # Env and secrets
 .env
 .env.*
+!.env.stage
 !.env.example
 
 # Test and tooling

@@ -1,17 +1,15 @@
-import { useContext, useState } from "react"
-
-import { ChevronRightIcon } from "@radix-ui/react-icons"
 import { FeatureFlagsContext } from "@src/providers/FeatureFlagsProvider"
+import { useContext /*useState*/ } from "react"
 import NearBadge from "../../public/static/icons/near-badge.svg"
 
-const NEAR_COM_LINK_PROPS = {
-  href: "https://near.com/?utm_source=near-intents",
-  target: "_blank",
-  rel: "noopener noreferrer",
-}
+// const NEAR_COM_LINK_PROPS = {
+//   href: "https://near.com/?utm_source=near-intents",
+//   target: "_blank",
+//   rel: "noopener noreferrer",
+// }
 
 const NearComPromo = () => {
-  const [showReadMore, setShowReadMore] = useState(false)
+  // const [showReadMore, setShowReadMore] = useState(false)
   const { whitelabelTemplate } = useContext(FeatureFlagsContext)
 
   if (whitelabelTemplate !== "near-intents") return null
@@ -22,10 +20,10 @@ const NearComPromo = () => {
         <div className="flex items-center gap-3">
           <NearBadge aria-hidden="true" className="size-6 shrink-0" />
           <h2 className="text-white text-lg/6 font-semibold -tracking-[0.01em]">
-            We’ve moved to near.com
+            This app runs on staging environment
           </h2>
         </div>
-        <p className="text-gray-400 text-sm font-medium mt-3">
+        {/* <p className="text-gray-400 text-sm font-medium mt-3">
           The NEAR Intents consumer app has a new home at{" "}
           <a {...NEAR_COM_LINK_PROPS} className="text-white underline">
             near.com
@@ -58,7 +56,7 @@ const NearComPromo = () => {
         >
           <span className="text-sm/4 font-semibold">Go to near.com</span>
           <ChevronRightIcon className="size-4 shrink-0" />
-        </a>
+        </a> */}
       </div>
     </div>
   )
